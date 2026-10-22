@@ -94,6 +94,10 @@ jobs:
       #
       # The loop is over packages/* because --workspaces would also walk the 33
       # private demo and website workspaces.
+      #
+      # A package whose exact version is already on the registry is skipped, in
+      # real and dry runs alike, so a failed publish can be re-run once its cause
+      # is fixed (0.1.0-alpha.4: three packages out, then E404 on the fourth).
       - name: Publish to npm
         run: |
           DRY=""
@@ -103,6 +107,17 @@ jobs:
           fi
           echo "Publishing to dist-tag '${{ steps.guard.outputs.dist-tag }}'"
           for d in packages/*/; do
+            name=$(node -p "require('./${d}package.json').name")
+            version=$(node -p "require('./${d}package.json').version")
+            # Re-running after a partial publish must resume where it stopped:
+            # npm rejects a version it already has, which would fail on the
+            # first package and never reach the tag or the GitHub Release. A
+            # missing version makes `npm view` print nothing (E404), so only an
+            # exact match skips.
+            if [ "$(npm view "$name@$version" version 2>/dev/null)" = "$version" ]; then
+              echo "Skipping $name@$version: already on the registry."
+              continue
+            fi
             npm publish $DRY -w "$d" --tag "${{ steps.guard.outputs.dist-tag }}"
           done
 

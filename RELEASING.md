@@ -185,6 +185,7 @@ npx changeset pre enter alpha
 3. **Publish.** GitHub → Actions → **Release** → **Run workflow**.
    - Leave **dry run** checked the first time. It runs the full check suite, resolves the dist-tag, and packs every tarball — the same `npm publish` command as a real release, with `--dry-run` added and nothing else changed.
    - Re-run with **dry run** unchecked to publish for real.
+   - If a publish fails part-way, fix the cause and run the workflow again. A package whose exact version is already on npm is skipped with a log line, so the run resumes where it stopped and still tags the release and creates the GitHub Release.
 
    > [!IMPORTANT]
    > **A green dry run does not prove trusted publishing works.** Nothing is published, so the OIDC exchange never happens and the npm trusted-publisher configuration is never exercised. The first real publish is the only test of it. If it is misconfigured, that publish fails at the publish step having changed nothing on the registry, and you can fall back to publishing locally while you fix the settings.
