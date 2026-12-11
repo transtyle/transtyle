@@ -99,6 +99,8 @@
     "@angular/build": {
       "vite": "^8.3.3"
     },
-    "fflate": "0.7.5"
+    "fflate": "0.7.5",
+    "css-select@^6.0.0": "^7.0.0",
+    "css-what@^7.0.0": "^8.1.0"
   }
 }
