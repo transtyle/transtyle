@@ -64,7 +64,7 @@
         <div style="display:flex;flex-direction:column;gap:0.25rem">
           <label for="f-email" style="font-size:0.875rem;font-weight:500">Owner email</label>
           <input id="f-email" pInputText value="not-an-email" [invalid]="true" />
-          <p-message severity="error" text="That doesn't look like an email address." />
+          <p-message severity="error">That doesn't look like an email address.</p-message>
         </div>
         <div style="display:flex;flex-direction:column;gap:0.25rem">
           <label style="font-size:0.875rem;font-weight:500">Region</label>
